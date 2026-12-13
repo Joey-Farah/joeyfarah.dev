@@ -28,7 +28,6 @@ const seedBlocks: BentoBlock[] = [
 
 function buildApp(): express.Express {
   const app = express();
-  app.use(express.json());
   const repo = new InMemoryBlockRepository(seedBlocks);
   app.use('/api/blocks', createBlocksRouter(repo));
   return app;
