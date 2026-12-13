@@ -203,7 +203,7 @@ Pick **one** or skip. Both are a single `<script>` tag in `client/index.html` �
 
 ### 4. Heads-up (no action required, but expect these)
 
-- **Dependabot PRs** will start arriving on Mondays (config at `.github/dependabot.yml`). Dev-deps and minor/patch updates are grouped — usually 1–3 PRs/week. Merge freely after CI passes.
+- **Dependency audit** runs every Monday (`.github/workflows/dependency-audit.yml`): `npm audit` on production dependencies, failing only on a high or critical advisory, so GitHub emails you. It opens no PRs. (Dependabot was removed in 0595a16; this replaced it on 2026-12-13.)
 - **Lighthouse CI** runs on every PR and push to main (`.github/workflows/lighthouse.yml`). Accessibility and SEO scores must stay ≥ 0.9 or the job fails. Reports are uploaded to temporary public storage (link appears in the job log).
 - **OG image regen:** if you edit `client/scripts/generate-og.mjs` (e.g. change the name or tagline), run `npm run og --workspace=client` and commit the updated `client/public/og.png`.
 
@@ -256,7 +256,7 @@ Pick **one** or skip. Both are a single `<script>` tag in `client/index.html` �
 - ~~Skip-to-content link + focus rings~~ → index.css
 - ~~OG image + theme-color + canonical~~ → client/index.html, client/public/og.png
 - ~~Healthcheck + helmet + compression~~ → server/src/index.ts
-- ~~Dependabot~~ → `.github/dependabot.yml`
+- ~~Dependabot~~ → removed 0595a16; replaced by the weekly `dependency-audit` workflow
 
 ### Deferred (out of scope or blocked on external systems)
 - Real-time Melee rank from Slippi API
