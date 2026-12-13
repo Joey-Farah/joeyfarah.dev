@@ -48,7 +48,8 @@ app.use(
   }),
 );
 app.use(compression());
-app.use(express.json());
+// No JSON body parser: the API is read-only (no route reads req.body), and parsing bodies on every
+// POST only exposed body-parser's DoS bugs to the internet.
 
 // Rate-limit the API so a misbehaving client can't burn bandwidth or
 // pound Mongo. Static files and /healthz are intentionally excluded.
