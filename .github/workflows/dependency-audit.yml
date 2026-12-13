@@ -1,0 +1,24 @@
+# Weekly check of production dependencies. Fails (and GitHub emails the owner) only when a
+# high or critical advisory appears; it opens no PRs and changes nothing. Replaces the
+# Dependabot config removed in 0595a16: on 2026-12-12 an audit found critical mongoose/mongodb
+# advisories that had gone unnoticed since then.
+name: dependency-audit
+
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays, 14:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (production dependencies, high and critical)
+        run: npm audit --omit=dev --audit-level=high --package-lock-only
