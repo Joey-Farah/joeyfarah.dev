@@ -69,7 +69,7 @@
         {
           "year": "2026",
           "label": "SkyMap",
-          "detail": "Minneapolis Skyway navigation app",
+          "detail": "Minneapolis Skyway navigation app, 1,000+ users",
           "slug": "skymap"
         }
       ],
@@ -109,7 +109,7 @@
         {
           "year": "2026",
           "label": "srsdb",
-          "detail": "Relational DB engine for Slippi data",
+          "detail": "Relational DB engine for Slippi data, in progress",
           "slug": "rslp"
         },
         {
@@ -126,8 +126,18 @@
         },
         {
           "year": "2025",
-          "label": "Retired from Competition",
-          "detail": "(Baby on the way!)"
+          "label": "Retired from Competition"
+        },
+        {
+          "year": "2026",
+          "label": "Became a dad!",
+          "detail": "April 2026"
+        },
+        {
+          "year": "2026",
+          "label": "The Lombardi Lab",
+          "detail": "Falco training mod for Melee",
+          "slug": "lombardi-lab"
         }
       ]
     }
