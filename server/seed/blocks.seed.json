@@ -401,8 +401,13 @@
         "Node.js",
         "Dolphin"
       ],
-      "links": [],
-      "status": "in-development",
+      "links": [
+        {
+          "label": "Get it on Patreon",
+          "url": "https://www.patreon.com/joeydonuts/posts/lombardi-lab-v1-179002263"
+        }
+      ],
+      "status": "live",
       "image": "/images/lombardi-lab.webp"
     }
   },
