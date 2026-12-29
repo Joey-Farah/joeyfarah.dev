@@ -18,6 +18,6 @@ describe('DualTimeline alignment', () => {
   it('keeps both columns equal so long words cannot push the year off the center line', () => {
     render(<DualTimeline content={content} />);
     const row = screen.getByText('2019').closest('.grid');
-    expect(row?.className).toContain('grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]');
+    expect(row?.className).toContain('grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)]');
   });
 });

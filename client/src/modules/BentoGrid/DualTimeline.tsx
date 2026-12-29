@@ -9,13 +9,13 @@ const Entry: React.FC<{ entry: DualTimelineEntry; side: 'left' | 'right' }> = ({
   const isRight = side === 'right';
 
   const label = (
-    <span className="font-mono text-xs md:text-sm text-brand-text/90 leading-snug">
+    <span className="font-mono text-xs max-[389px]:text-[13px] md:text-sm text-brand-text/90 leading-snug">
       {entry.label}
     </span>
   );
 
   return (
-    <div className={`flex flex-col gap-0.5 ${isRight ? 'items-start' : 'items-end text-right'}`}>
+    <div className={`flex flex-col gap-0.5 max-w-full [overflow-wrap:anywhere] ${isRight ? 'items-start' : 'items-end text-right'}`}>
       {label}
       {entry.detail && (
         entry.href ? (
@@ -23,12 +23,12 @@ const Entry: React.FC<{ entry: DualTimelineEntry; side: 'left' | 'right' }> = ({
             href={entry.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-brand-primary/60 hover:text-brand-primary leading-snug transition-colors"
+            className="font-mono text-xs max-[389px]:text-[13px] text-brand-primary/60 hover:text-brand-primary leading-snug transition-colors"
           >
             {entry.detail} ↗
           </a>
         ) : (
-          <span className="font-mono text-xs text-brand-text/70 leading-snug">{entry.detail}</span>
+          <span className="font-mono text-xs max-[389px]:text-[13px] text-brand-text/70 leading-snug">{entry.detail}</span>
         )
       )}
     </div>
@@ -50,9 +50,9 @@ const DualTimeline: React.FC<DualTimelineProps> = ({ content }) => {
   );
 
   return (
-    <div className="w-full px-2 md:px-4 py-6">
+    <div className="w-full md:px-4 py-6">
       {/* Column headers */}
-      <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-2 mb-6">
+      <div className="grid grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-1 md:gap-2 mb-6">
         <p className="font-mono text-xs text-brand-text/70 text-right">// professional</p>
         <div />
         <p className="font-mono text-xs text-brand-text/70">// personal</p>
@@ -74,10 +74,10 @@ const DualTimeline: React.FC<DualTimelineProps> = ({ content }) => {
             return (
               <div
                 key={year}
-                className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-2 items-start"
+                className="grid grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-1 md:gap-2 items-start"
               >
                 {/* Left entries */}
-                <div className="flex flex-col gap-2 items-end pr-3 md:pr-4">
+                <div className="flex flex-col gap-2 items-end pr-2 md:pr-4">
                   {leftEntries.map((e) => (
                     <Entry key={e.label} entry={e} side="left" />
                   ))}
@@ -91,7 +91,7 @@ const DualTimeline: React.FC<DualTimelineProps> = ({ content }) => {
                 </div>
 
                 {/* Right entries */}
-                <div className="flex flex-col gap-2 items-start pl-3 md:pl-4">
+                <div className="flex flex-col gap-2 items-start pl-2 md:pl-4">
                   {rightEntries.map((e) => (
                     <Entry key={e.label} entry={e} side="right" />
                   ))}
