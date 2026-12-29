@@ -15,7 +15,7 @@ const Entry: React.FC<{ entry: DualTimelineEntry; side: 'left' | 'right' }> = ({
   );
 
   return (
-    <div className={`flex flex-col gap-0.5 ${isRight ? 'items-start' : 'items-end'}`}>
+    <div className={`flex flex-col gap-0.5 ${isRight ? 'items-start' : 'items-end text-right'}`}>
       {label}
       {entry.detail && (
         entry.href ? (
@@ -52,7 +52,7 @@ const DualTimeline: React.FC<DualTimelineProps> = ({ content }) => {
   return (
     <div className="w-full px-2 md:px-4 py-6">
       {/* Column headers */}
-      <div className="grid grid-cols-[1fr_56px_1fr] md:grid-cols-[1fr_72px_1fr] gap-2 mb-6">
+      <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-2 mb-6">
         <p className="font-mono text-xs text-brand-text/70 text-right">// professional</p>
         <div />
         <p className="font-mono text-xs text-brand-text/70">// personal</p>
@@ -74,7 +74,7 @@ const DualTimeline: React.FC<DualTimelineProps> = ({ content }) => {
             return (
               <div
                 key={year}
-                className="grid grid-cols-[1fr_56px_1fr] md:grid-cols-[1fr_72px_1fr] gap-2 items-start"
+                className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] gap-2 items-start"
               >
                 {/* Left entries */}
                 <div className="flex flex-col gap-2 items-end pr-3 md:pr-4">
