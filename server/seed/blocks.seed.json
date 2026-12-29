@@ -227,11 +227,23 @@
     "order": 5,
     "visible": true,
     "content": {
-      "description": "Windows desktop app for competitive Melee players. Analysis of online ranked sets and performance grading — points at your local replay folder and surfaces matchup win rates, stage stats, session momentum, and rating history. Live session tracking and full set grade breakdowns for Patreon supporters. Signed auto-updates, all data stored locally.",
-      "stack": ["Tauri", "TypeScript", "Svelte", "Python", "Rust"],
+      "description": "Desktop app for competitive Melee players, on Windows and macOS. Point it at your replay folder and it breaks down your ranked sets: matchup win rates, stage stats, session momentum, and rating history. Every set is graded on Neutral, Punish, and Defense against community baselines. Live session tracking and full grade breakdowns for Patreon supporters.",
+      "stack": [
+        "Tauri",
+        "TypeScript",
+        "Svelte",
+        "Python",
+        "Rust"
+      ],
       "links": [
-        { "label": "Live Site", "url": "https://slippirankedstats.com" },
-        { "label": "GitHub", "url": "https://github.com/Joey-Farah/Slippi-Ranked-Stats" }
+        {
+          "label": "slippirankedstats.com",
+          "url": "https://slippirankedstats.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Joey-Farah/Slippi-Ranked-Stats"
+        }
       ],
       "status": "live",
       "image": "/images/slippi-logo.svg"
@@ -244,13 +256,19 @@
     "order": 6,
     "visible": true,
     "content": {
-      "description": "A relational database engine built from scratch in Go — on-disk page storage, a hand-written B+tree index, and a recursive-descent SQL parser, no database libraries. The goal: a queryable companion to Slippi Ranked Stats that lets power users run their own SQL against a ~200k-replay Melee dataset, answering questions the app's UI doesn't surface.",
-      "stack": ["Go", "slippi-js"],
+      "description": "A relational database engine built from scratch in Go, with no database libraries. Replay parsing and on-disk page storage work today; the B+tree index is in progress, with query operators and a SQL parser next. The goal: a companion to Slippi Ranked Stats that lets power users run their own SQL against ~200k Melee replays.",
+      "stack": [
+        "Go",
+        "slippi-js"
+      ],
       "links": [
-        { "label": "GitHub", "url": "https://github.com/Joey-Farah/srsdb" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Joey-Farah/srsdb"
+        }
       ],
       "status": "in-development",
-      "progress": 30,
+      "progress": 33,
       "image": "/images/srsdb.svg"
     }
   },
@@ -258,13 +276,22 @@
     "slug": "trendarc",
     "type": "project-card",
     "title": "TrendArc",
-    "order": 10,
+    "order": 11,
     "visible": true,
     "content": {
-      "description": "Fitness biometric dashboard. Visualizes sleep architecture, HRV trends, SpO\u2082 dips, and resting heart rate with interactive time-series charts. Supports CSV import for offline analysis.",
-      "stack": ["Python", "Streamlit", "Plotly", "pandas"],
+      "description": "Health dashboard for RingConn smart ring data, built around one question: am I actually getting healthier over time? Import a CSV export and see sleep, HRV, SpO₂, and resting heart rate as interactive trends.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Recharts",
+        "Dexie"
+      ],
       "links": [
-        { "label": "Live site", "url": "https://trendarc.app" }
+        {
+          "label": "Live site",
+          "url": "https://trendarc.app"
+        }
       ],
       "status": "live",
       "image": "/images/trendarc.png"
@@ -274,14 +301,24 @@
     "slug": "joeyfarah-dev",
     "type": "project-card",
     "title": "joeyfarah.dev",
-    "order": 11,
+    "order": 12,
     "visible": true,
     "content": {
       "image": "/images/joeyfarah-dev.svg",
       "description": "This portfolio. Bento-terminal hybrid built with React, Vite, TypeScript, and Express. Content served from MongoDB Atlas via a seeded JSON pipeline. Dual-column timeline, animated ERD, terminal chrome on every tile. Deployed on Vercel.",
-      "stack": ["React", "TypeScript", "Vite", "Node.js", "Express", "MongoDB"],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
       "links": [
-        { "label": "GitHub", "url": "https://github.com/Joey-Farah/joeyfarah.dev" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Joey-Farah/joeyfarah.dev"
+        }
       ],
       "status": "live"
     }
@@ -320,31 +357,66 @@
     "order": 7,
     "visible": true,
     "content": {
-      "description": "Melee coaching and content — ~400 Patreon members, 100+ Savestates and Premium Access to Slippi Ranked Stats. Deep-dives on improving your Falco, matchup breakdowns, and gameplay analysis.",
+      "description": "A home for Falco players in Melee. Browse the savestate library by matchup, or run the free Tech Skill Timer: 35 drills with video, on their own or in routines.",
       "image": "/images/falco.png",
-      "stack": [],
+      "stack": [
+        "SvelteKit",
+        "TypeScript",
+        "Supabase"
+      ],
       "links": [
-        { "label": "Live Site", "url": "https://thelombardiproject.com" },
-        { "label": "Patreon", "url": "https://www.patreon.com/joeydonuts" }
+        {
+          "label": "Live Site",
+          "url": "https://thelombardiproject.com"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/joeydonuts"
+        }
       ],
       "status": "live"
+    }
+  },
+  {
+    "slug": "lombardi-lab",
+    "type": "project-card",
+    "title": "The Lombardi Lab",
+    "order": 8,
+    "visible": true,
+    "content": {
+      "description": "A Falco training mod for Super Smash Bros. Melee, from The Lombardi Project. It puts 116 savestates against 14 characters and 36 tech skill drills inside the game, with live scoring, routines you can build yourself, and example answers you can watch and then take over. Runs on its own C runtime compiled into the game.",
+      "stack": [
+        "C",
+        "PowerPC",
+        "Node.js",
+        "Dolphin"
+      ],
+      "links": [],
+      "status": "in-development",
+      "image": "/images/lombardi-lab.webp"
     }
   },
   {
     "slug": "mnmelee",
     "type": "project-card",
     "title": "MNMelee.com",
-    "order": 9,
+    "order": 10,
     "visible": true,
     "content": {
-      "description": "Community hub for competitive Super Smash Bros. Melee in Minnesota — panel-published power rankings by season, player profiles, head-to-head stats, recurring locals, and a live Slippi online leaderboard for the North Star scene. Built on real MN ranking data; start.gg tournament results and braacket H2H records wire in next.",
-      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      "description": "Community hub for competitive Super Smash Bros. Melee in Minnesota. Power rankings by season, player profiles, head-to-head records, the weekly and monthly schedule, and a live Slippi online leaderboard. Results from 900+ past tournaments, refreshed daily from start.gg.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
       "links": [
-        { "label": "Live site", "url": "https://mnmelee.com" },
-        { "label": "GitHub", "url": "https://github.com/Joey-Farah/MNMelee" }
+        {
+          "label": "Live site",
+          "url": "https://mnmelee.com"
+        }
       ],
       "status": "live",
-      "progress": 55,
       "image": "/images/mnmelee.png"
     }
   },
@@ -352,14 +424,21 @@
     "slug": "skymap",
     "type": "project-card",
     "title": "SkyMap",
-    "order": 8,
+    "order": 9,
     "visible": true,
     "content": {
-      "description": "iOS app for navigating the Minneapolis Skyway — the largest contiguous skyway network in the world. Search-first navigation, Apple Maps style: search a building or business, get a place card, tap Directions. Routing is time-aware — it won't send you through a building that's closed and flags stairs or brief outdoor stretches — and live GPS tracks your progress turn-by-turn. The full 178-building, 411-business dataset ships on-device, so it keeps working with the network fully dead. No accounts, no tracking.",
-      "stack": ["TypeScript", "Vite", "MapLibre GL", "Capacitor"],
+      "description": "iOS app for navigating the Minneapolis Skyway, with 1,000+ users. Search a building or business, get a place card, tap Directions. Routing is time-aware: it won't send you through a building that's closed, and it flags stairs and brief outdoor stretches. Live GPS tracks your progress turn by turn. 180+ buildings ship on-device, so it keeps working with no signal. No accounts, no tracking.",
+      "stack": [
+        "TypeScript",
+        "Vite",
+        "MapLibre GL",
+        "Capacitor"
+      ],
       "links": [
-        { "label": "App Store", "url": "https://apps.apple.com/us/app/skymap-minneapolis/id6792509326" },
-        { "label": "GitHub", "url": "https://github.com/Joey-Farah/skymap" }
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/skymap-minneapolis/id6792509326"
+        }
       ],
       "status": "live",
       "image": "/images/skymap.svg"
